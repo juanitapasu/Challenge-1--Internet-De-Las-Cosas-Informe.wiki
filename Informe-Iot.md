@@ -1,5 +1,5 @@
 
-# 
+# Challenge-1 Informe
 ## 4. Justificación de la medición de Amoníaco (NH₃)
 
 ### 4.1 Caracterización del gas NH₃
@@ -62,23 +62,23 @@ A partir de los límites regulatorios internacionales (OSHA, ACGIH, IDLH) y los 
 
 La elección del amoníaco como variable principal de contaminación se fundamenta en:
 
-#### ✔ Disponibilidad tecnológica
+#### Disponibilidad tecnológica
 
 El sensor MQ-135 permite la detección de NH₃ en rangos bajos y es compatible con el ESP32 mediante lectura analógica.
 
-#### ✔ Bajo costo
+#### Bajo costo
 
 El MQ-135 es económicamente accesible, cumpliendo con la restricción del reto de desarrollar un sistema IoT de bajo costo.
 
-#### ✔ Impacto en salud pública
+#### Impacto en salud pública
 
 Concentraciones superiores a 25 ppm ya generan efectos fisiológicos medibles. A partir de 50 ppm se alcanza el límite permisible de exposición laboral según OSHA.
 
-#### ✔ Relevancia ambiental regional
+#### Relevancia ambiental regional
 
 En zonas agrícolas y periurbanas, el NH₃ es un contaminante frecuente y precursor de partículas finas.
 
-#### ✔ Aplicabilidad comunitaria
+#### Aplicabilidad comunitaria
 
 El monitoreo in situ permite advertir a comunidades cercanas a zonas agrícolas o industriales sobre incrementos peligrosos.
 
@@ -128,7 +128,7 @@ Según estudios de calidad del aire, PM2.5 es considerado el contaminante más p
 
 ### 6.2 Fuentes de PM10 y PM2.5
 
-#### 🔹 Fuentes antropogénicas (humanas)
+#### Fuentes antropogénicas (humanas)
 
 - Emisiones industriales
 - Gases de escape vehiculares
@@ -137,7 +137,7 @@ Según estudios de calidad del aire, PM2.5 es considerado el contaminante más p
 - Obras de construcción (principal fuente de PM10)
 - Quema agrícola
 
-#### 🔹 Fuentes naturales
+#### Fuentes naturales
 
 - Incendios forestales
 - Erupciones volcánicas
@@ -202,7 +202,7 @@ Aunque la OMS no establece un estándar específico para PM1, se propone una cla
 
 ## 6.6 Impacto en Salud Pública
 
-### 🔬 PM2.5 (más peligrosa)
+### PM2.5 (más peligrosa)
 
 - Penetra hasta los alveolos pulmonares
 - Puede ingresar al torrente sanguíneo
@@ -212,7 +212,7 @@ Aunque la OMS no establece un estándar específico para PM1, se propone una cla
   - Aterosclerosis
   - Bajo peso al nacer
 
-### 🌫️ PM10
+### PM10
 
 - Afecta principalmente vías respiratorias superiores
 - Provoca:
@@ -221,7 +221,7 @@ Aunque la OMS no establece un estándar específico para PM1, se propone una cla
   - Empeoramiento del asma
   - Mayor riesgo de infartos y ACV
 
-### 🧪 PM1
+### PM1
 
 - Penetración profunda
 - Potencial impacto sistémico
