@@ -263,3 +263,6 @@ El monitoreo del material particulado es esencial para evaluar la calidad del ai
 
 Detectores de gas de amoníaco NH3 | Industrial Scientific. (n.d.). https://www.indsci.com/es/industrial-scientific-typos-de-gases-amon%C3%ADaco-nh3
 
+Revista. (2008, September 1). ¿Qué son las PM2,5 y cómo afectan a nuestra salud? Ecologistas En Acción. https://www.ecologistasenaccion.org/17842/que-son-las-pm25-y-como-afectan-a-nuestra-salud/
+
+Directrices mundiales de la OMS sobre la calidad del aire. (n.d.). https://www.who.int/es/news-room/questions-and-answers/item/who-global-air-quality-guidelines
