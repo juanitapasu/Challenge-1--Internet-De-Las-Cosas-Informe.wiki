@@ -1,5 +1,101 @@
 
-# Challenge-1 Informe
+
+# Sistema IoT de Bajo Costo para Monitoreo de Calidad del Aire en la Región Sabana Centro
+
+## Universidad de La Sabana  
+Facultad de Ingeniería  
+Programa de Ingeniería Informática  
+Curso: Internet de las Cosas (IoT)  
+Semestre: 2026-1  
+
+### Integrantes
+
+- Juanita Parra Suárez  0000325708
+- Daniel Felipe Pallares Klein  0000322826
+- Juan Sebastián Ulloa Mejía  0000271579
+
+Docente: Juan Manuel Aranda López King 
+Fecha: Marzo 2026  
+
+---
+
+# Resumen Ejecutivo
+
+La contaminación atmosférica representa una de las principales amenazas para la salud pública a nivel mundial. En la región Sabana Centro (Cundinamarca), la actividad agropecuaria, industrial y el crecimiento urbano han incrementado la presencia de contaminantes como el material particulado (PM10, PM2.5) y gases como el amoníaco (NH₃), los cuales afectan directamente el sistema respiratorio y cardiovascular de la población.
+
+El presente proyecto desarrolla un prototipo funcional de un sistema IoT de bajo costo para el monitoreo ambiental in situ, utilizando un microcontrolador ESP32, un sensor MQ-135 para detección de gases (enfocado en NH₃), un sensor BME280 para variables meteorológicas (temperatura, humedad y presión), una pantalla LCD para visualización en tiempo real y un sistema de alerta sonora.
+
+El sistema permite clasificar los niveles de contaminación según estándares internacionales (OMS y OSHA) y generar alertas tempranas cuando se superan umbrales críticos. La solución propuesta cumple con las restricciones técnicas del reto académico, al operar de manera autónoma sin redes externas de comunicación.
+
+Este trabajo integra principios de diseño ingenieril, análisis ambiental y desarrollo de sistemas embebidos, contribuyendo a la vigilancia comunitaria de la calidad del aire y promoviendo la prevención de riesgos para la salud pública.
+
+---
+
+# Abstract
+
+Air pollution represents one of the most significant global public health challenges. In the Sabana Centro region (Cundinamarca, Colombia), agricultural and industrial activities contribute to increased concentrations of particulate matter (PM10, PM2.5) and harmful gases such as ammonia (NH₃), directly impacting respiratory and cardiovascular health.
+
+This project presents the design and implementation of a low-cost IoT-based prototype for in situ environmental monitoring. The system is built using an ESP32 microcontroller, an MQ-135 gas sensor (focused on NH₃ detection), a BME280 sensor for meteorological variables (temperature, humidity, and pressure), an LCD display for real-time visualization, and a local alarm mechanism.
+
+The system classifies pollution levels according to international standards (WHO and OSHA) and generates early warnings when critical thresholds are exceeded. The solution complies with the technical constraints of the academic challenge by operating autonomously without external communication networks.
+
+This work integrates engineering design principles, environmental analysis, and embedded system development to support community-level air quality monitoring and risk prevention.
+
+---
+
+# 1. Introducción
+
+## 1.1 Contexto del Problema
+
+La contaminación del aire es una problemática ambiental crítica que impacta directamente la salud pública y la calidad de vida de las comunidades. En Colombia, se estima que miles de muertes anuales están asociadas a enfermedades respiratorias y cardiovasculares derivadas de la exposición prolongada a contaminantes atmosféricos.
+
+En la región Sabana Centro, factores como:
+
+- Actividad agrícola intensiva
+- Uso de fertilizantes nitrogenados
+- Emisiones industriales
+- Tráfico vehicular
+- Procesos de combustión
+
+contribuyen al incremento de material particulado (PM10, PM2.5) y gases como el amoníaco (NH₃).
+
+El monitoreo oficial suele concentrarse en estaciones fijas de medición, lo que dificulta la identificación de microclimas urbanos y variaciones locales en tiempo real. Esto evidencia la necesidad de soluciones tecnológicas distribuidas, accesibles y de bajo costo.
+
+---
+
+## 1.2 Planteamiento del Problema
+
+¿Cómo diseñar un sistema IoT autónomo, de bajo costo, capaz de medir y clasificar en tiempo real variables ambientales críticas como NH₃, PM y condiciones meteorológicas, generando alertas tempranas in situ sin depender de redes externas de comunicación?
+
+---
+
+## 1.3 Objetivo General
+
+Diseñar e implementar un prototipo funcional de sistema IoT de bajo costo para el monitoreo de calidad del aire en la región Sabana Centro, que permita clasificar niveles de contaminación y generar alertas tempranas locales.
+
+---
+
+## 1.4 Objetivos Específicos
+
+- Seleccionar sensores adecuados para la medición de gases y variables ambientales.
+- Implementar un sistema embebido basado en ESP32.
+- Establecer umbrales de clasificación según estándares internacionales.
+- Diseñar un sistema de alerta visual y sonora.
+- Validar el funcionamiento del prototipo mediante pruebas experimentales.
+- Documentar el proceso en formato técnico tipo Wiki.
+
+---
+
+## 1.5 Justificación
+
+El desarrollo de sistemas IoT aplicados a monitoreo ambiental permite:
+
+- Democratizar el acceso a información sobre calidad del aire.
+- Generar conciencia ambiental.
+- Proteger poblaciones vulnerables.
+- Implementar soluciones bajo restricciones económicas reales.
+
+Este proyecto integra conocimientos de electrónica, programación, sistemas embebidos y análisis ambiental, cumpliendo con los criterios de diseño ingenieril establecidos por la Facultad de Ingeniería de la Universidad de La Sabana.
 ## 4. Justificación de la medición de Amoníaco (NH₃)
 
 ### 4.1 Caracterización del gas NH₃
