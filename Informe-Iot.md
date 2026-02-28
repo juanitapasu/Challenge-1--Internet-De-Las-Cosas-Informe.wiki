@@ -56,7 +56,7 @@ Diseñar e implementar un prototipo IoT de bajo costo para monitoreo de calidad 
 - Alerta local (buzzer/indicador) ante niveles críticos.
 - Operación autónoma sin conectividad externa.
 
-## 3.2 Fuera de alcance (no incluye en esta fase)
+## 3.2 Fuera de alcance 
 - Medición directa de PM2.5/PM10/PM1 (requiere sensor dedicado de partículas).
 - Reporte a nube / app móvil / panel web en tiempo real.
 - Certificación metrológica o cumplimiento regulatorio oficial.
@@ -86,7 +86,7 @@ Diseñar e implementar un prototipo IoT de bajo costo para monitoreo de calidad 
 
 # 4. Arquitectura del Sistema
 
-## 4.1 Diagrama de bloques (texto)
+## 4.1 Diagrama de bloques
 
 **Alimentación**
 - Fuente 5V → Botón → LM2596 (buck) → 3.3V estable
