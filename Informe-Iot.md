@@ -142,9 +142,59 @@ Diseñar e implementar un prototipo IoT de bajo costo para monitoreo de calidad 
 (Usar la sección que ya construiste: caracterización, causas, tabla, lógica de alerta)
 
 ## 6.2 PM10 / PM2.5 / PM1 — Marco teórico y clasificación
-**Nota importante:** En esta fase se presenta la clasificación como marco de referencia para diseño y trabajo futuro. La medición directa de PM requiere sensor específico.
+### 6.2.1 Caracterización física y comportamiento biológico de las fracciones de material particulado
 
-(Usar la sección que ya construiste de PM: fuentes, riesgos, tablas y cómo se integrará cuando haya sensor PM.)
+El material particulado (PM) corresponde a una mezcla heterogénea de partículas sólidas y líquidas suspendidas en el aire, cuya peligrosidad depende en gran medida de su diámetro aerodinámico. En términos regulatorios y epidemiológicos se distinguen tres fracciones relevantes:
+
+PM10: partículas con diámetro aerodinámico menor o igual a 10 micrómetros.
+PM2.5: partículas con diámetro aerodinámico menor o igual a 2.5 micrómetros.
+PM1: partículas con diámetro aerodinámico menor o igual a 1 micrómetro, que incluyen fracción ultrafina.
+
+La relevancia sanitaria de estas fracciones se relaciona con su capacidad de penetración en el sistema respiratorio. Las partículas PM10 pueden depositarse en vías respiratorias superiores y bronquios principales, generando irritación e inflamación local. Las PM2.5 alcanzan la región alveolar profunda, donde pueden atravesar la barrera alveolo capilar. Las PM1 y partículas ultrafinas, debido a su tamaño submicrométrico, tienen mayor probabilidad de interactuar a nivel celular, inducir estrés oxidativo y, potencialmente, facilitar la translocación de componentes hacia el torrente sanguíneo.
+
+La composición química del PM es variable e incluye metales de transición, compuestos orgánicos, hidrocarburos aromáticos policíclicos y otros componentes capaces de generar especies reactivas de oxígeno. Esta combinación de tamaño reducido y composición química reactiva explica su capacidad para inducir procesos inflamatorios sistémicos y alteraciones cardiovasculares.
+
+### 6.2.2 Evidencia epidemiológica del impacto del PM en mortalidad y enfermedad cardiovascular
+
+La asociación entre exposición crónica a PM2.5 y mortalidad ha sido documentada en estudios de cohorte de gran escala. Pope et al. (2002) analizaron aproximadamente 500 000 adultos durante más de 16 años en el estudio Cancer Prevention Study II. Tras ajustar por variables individuales como edad, sexo, tabaquismo, índice de masa corporal y nivel educativo, los autores encontraron que un incremento de 10 microgramos por metro cúbico en la concentración promedio de PM2.5 se asoció con:
+
+* Incremento aproximado del 4 por ciento en mortalidad total.
+* Incremento aproximado del 6 por ciento en mortalidad cardiopulmonar.
+* Incremento aproximado del 8 por ciento en mortalidad por cáncer de pulmón.
+
+Estos resultados fueron estadísticamente significativos y consistentes, lo que sugiere una relación dosis respuesta entre exposición crónica a partículas finas y aumento en el riesgo de muerte.
+
+Por su parte, la American Heart Association, en su declaración científica actualizada sobre material particulado y enfermedad cardiovascular (Brook et al., 2010), concluye que la evidencia disponible es consistente con una relación causal entre exposición a PM2.5 y morbilidad y mortalidad cardiovascular. Esta conclusión se basa en la convergencia de estudios epidemiológicos, experimentales y mecanísticos.
+
+La evidencia indica que la exposición de corto plazo, incluso de horas a semanas, puede desencadenar eventos cardiovasculares agudos como infarto agudo de miocardio, insuficiencia cardíaca, arritmias y accidente cerebrovascular. La exposición de largo plazo, medida en años, incrementa el riesgo de mortalidad cardiovascular en mayor magnitud y puede reducir la expectativa de vida en poblaciones altamente expuestas.
+
+En conjunto, estos hallazgos muestran que el impacto del PM no es marginal ni limitado a síntomas respiratorios leves, sino que se asocia con desenlaces clínicos graves y aumento medible en la mortalidad poblacional.
+
+### 6.2.3 Mecanismos fisiopatológicos asociados a la exposición a material particulado
+
+La plausibilidad biológica de la asociación entre PM y enfermedad cardiovascular ha sido ampliamente documentada. Según Brook et al. (2010), la exposición a PM activa múltiples vías fisiopatológicas que pueden actuar de forma aguda y crónica.
+
+Uno de los mecanismos principales es el estrés oxidativo pulmonar. Las partículas inhaladas pueden generar especies reactivas de oxígeno directamente por su química superficial o indirectamente mediante activación de sistemas celulares como NADPH oxidasa. Este estrés oxidativo induce inflamación local y liberación de citocinas proinflamatorias.
+
+La inflamación pulmonar puede propagarse sistémicamente, elevando niveles circulantes de mediadores inflamatorios como interleucina 6. Esto favorece un estado proinflamatorio crónico que contribuye a la progresión de aterosclerosis.
+
+Adicionalmente, se ha documentado disfunción endotelial. La exposición a PM se asocia con reducción en la biodisponibilidad de óxido nítrico, deterioro de la vasodilatación dependiente del endotelio y aumento del tono vasoconstrictor. Estas alteraciones favorecen hipertensión, reducción del flujo coronario y vulnerabilidad vascular.
+
+Otro mecanismo relevante es la activación plaquetaria y aumento del estado procoagulante. La inflamación sistémica y el estrés oxidativo pueden incrementar la agregación plaquetaria y la formación de trombos. En individuos con placas ateroscleróticas inestables, esto puede desencadenar eventos isquémicos agudos.
+
+La evidencia experimental en modelos animales también ha mostrado que la exposición repetida a partículas finas y ultrafinas puede acelerar la formación de placas ateroscleróticas y alterar la función vascular, incluso sin necesidad de translocación masiva de partículas hacia el tejido cardiovascular.
+
+Estos mecanismos explican cómo el PM puede actuar tanto como factor que acelera procesos crónicos como la aterosclerosis, como desencadenante de eventos agudos en individuos susceptibles.
+
+### 6.2.4 Implicaciones para el diseño de sistemas de monitoreo
+
+La evidencia epidemiológica y mecanística descrita sustenta la necesidad de sistemas de monitoreo ambiental capaces de:
+
+Registrar concentraciones en tiempo real para identificar picos agudos asociados a riesgo inmediato.
+Generar históricos de datos que permitan analizar exposición acumulada y tendencias temporales.
+Clasificar niveles de riesgo con base en umbrales internacionales para facilitar interpretación operativa.
+
+Aunque en esta fase del proyecto no se implementa medición directa de PM2.5, PM10 o PM1, el marco teórico presentado fundamenta la relevancia de integrar sensores específicos de partículas en futuras versiones del sistema. La inclusión de estas fracciones permitiría ampliar el alcance del prototipo hacia la evaluación integral de calidad del aire y su potencial impacto en salud pública.
 
 ---
 
