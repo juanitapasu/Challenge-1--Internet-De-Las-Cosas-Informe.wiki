@@ -216,3 +216,11 @@ T --> (Extraer archivo CSV de SD)
 (Ver mediciones en LCD) ..> (Medir variables) : incluye
 (Recibir alerta local) ..> (Clasificar calidad) : incluye
 (Extraer archivo CSV de SD) ..> (Registrar en SD) : incluye
+
+# 8. Bibliografía
+
+[1] C. A. Pope III, R. T. Burnett, M. J. Thun, E. E. Calle, D. Krewski, K. Ito y G. D. Thurston, “Lung cancer, cardiopulmonary mortality, and long-term exposure to fine particulate air pollution,” Journal of the American Medical Association, vol. 287, no. 9, pp. 1132–1141, 2002.
+
+[2] R. D. Brook et al., “Particulate Matter Air Pollution and Cardiovascular Disease: An Update to the Scientific Statement From the American Heart Association,” Circulation, vol. 121, pp. 2331–2378, 2010.
+
+[3] World Health Organization, WHO Global Air Quality Guidelines: Particulate Matter (PM2.5 and PM10), Ozone, Nitrogen Dioxide, Sulfur Dioxide and Carbon Monoxide, Geneva: WHO, 2021.
