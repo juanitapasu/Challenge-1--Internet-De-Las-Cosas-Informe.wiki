@@ -310,3 +310,9 @@ T --> (Extraer archivo CSV de SD)
 [2] R. D. Brook et al., “Particulate Matter Air Pollution and Cardiovascular Disease: An Update to the Scientific Statement From the American Heart Association,” Circulation, vol. 121, pp. 2331–2378, 2010.
 
 [3] World Health Organization, WHO Global Air Quality Guidelines: Particulate Matter (PM2.5 and PM10), Ozone, Nitrogen Dioxide, Sulfur Dioxide and Carbon Monoxide, Geneva: WHO, 2021.
+
+[4] Agency for Toxic Substances and Disease Registry (ATSDR), Toxicological Profile for Ammonia, U.S. Department of Health and Human Services. Capítulo 2: Health Effects; Capítulo 2.3: Mechanisms of Action; Capítulo 3: Chemical and Physical Information; Capítulo 8: Regulations and Advisories.
+
+[5] Occupational Safety and Health Administration (OSHA), Permissible Exposure Limits for Ammonia, Code of Federal Regulations.
+
+[6] National Institute for Occupational Safety and Health (NIOSH), Immediately Dangerous to Life or Health Concentrations (IDLH) for Ammonia.
