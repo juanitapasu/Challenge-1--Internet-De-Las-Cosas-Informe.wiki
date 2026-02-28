@@ -216,6 +216,7 @@ T --> (Extraer archivo CSV de SD)
 (Ver mediciones en LCD) ..> (Medir variables) : incluye
 (Recibir alerta local) ..> (Clasificar calidad) : incluye
 (Extraer archivo CSV de SD) ..> (Registrar en SD) : incluye
+```
 
 # 8. Bibliografía
 
