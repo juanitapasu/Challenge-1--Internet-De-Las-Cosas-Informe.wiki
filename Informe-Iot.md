@@ -139,7 +139,92 @@ Diseñar e implementar un prototipo IoT de bajo costo para monitoreo de calidad 
 # 6. Clasificación y Justificación de Contaminantes
 
 ## 6.1 NH₃ — Justificación y clasificación
-(Usar la sección que ya construiste: caracterización, causas, tabla, lógica de alerta)
+### 6.1.1 Caracterización físico-química
+
+El amoníaco (NH₃) es un gas incoloro, altamente soluble en agua, con olor penetrante característico. Debido a su alta solubilidad, al entrar en contacto con la humedad de las mucosas respiratorias forma hidróxido de amonio, una sustancia alcalina capaz de generar irritación química directa sobre tejidos biológicos.
+
+De acuerdo con el Toxicological Profile for Ammonia de la Agency for Toxic Substances and Disease Registry (ATSDR), las propiedades fisicoquímicas del NH₃, incluyendo su volatilidad y alta reactividad con el agua, determinan que la vía principal de preocupación toxicológica sea la inhalación (Capítulo 3: Chemical and Physical Information; Capítulo 2: Health Effects).
+
+Estas características explican por qué el sistema respiratorio es el principal órgano blanco en exposiciones ambientales y ocupacionales.
+
+### 6.1.2 Fuentes ambientales y relevancia regional
+
+El amoníaco atmosférico proviene principalmente de actividades antropogénicas asociadas al sector agropecuario. Entre las principales fuentes se encuentran:
+
+Excreciones animales en sistemas de producción ganadera.
+Uso y volatilización de fertilizantes nitrogenados.
+Descomposición de materia orgánica.
+Procesos industriales específicos.
+
+Diversos inventarios ambientales indican que una proporción significativa de las emisiones globales de NH₃ se asocia a actividades agrícolas. En el contexto de Sabana Centro, donde existen actividades agropecuarias relevantes, la selección del NH₃ como gas objetivo es coherente con las características productivas regionales.
+
+Adicionalmente, el NH₃ participa en reacciones atmosféricas con óxidos de nitrógeno y dióxido de azufre, formando nitrato y sulfato de amonio, componentes importantes del material particulado fino secundario (PM2.5). Esto implica que el amoníaco no solo tiene efectos irritantes directos, sino que también contribuye indirectamente a la formación de partículas finas asociadas con enfermedad cardiovascular y respiratoria.
+
+### 6.1.3 Evidencia toxicológica y efectos en salud
+
+La información toxicológica más robusta proviene del Toxicological Profile for Ammonia (ATSDR), particularmente del Capítulo 2: Health Effects, sección 2.1 Inhalation Exposure.
+
+El documento establece que la inhalación es la vía de exposición más relevante y describe efectos diferenciados según concentración y duración.
+
+Mecanismo de daño
+
+Según el Capítulo 2.3 Mechanisms of Action del ATSDR, el NH₃ ejerce su toxicidad principalmente por:
+
+Alta solubilidad en agua y rápida disolución en las superficies húmedas del tracto respiratorio.
+Formación de hidróxido de amonio, que produce efecto cáustico local.
+Daño epitelial e inflamación de mucosas respiratorias.
+
+El daño es predominantemente irritativo y local, aunque exposiciones intensas pueden desencadenar alteraciones respiratorias severas.
+
+Efectos por concentración
+
+El Capítulo 2.1 del ATSDR describe rangos aproximados de efectos en humanos:
+
+Concentraciones bajas, en el rango aproximado de 5 a 25 ppm, pueden producir irritación leve de ojos y vías respiratorias superiores.
+
+Alrededor de 50 ppm se observan síntomas más evidentes, como tos, sensación de ardor y molestias respiratorias.
+
+Exposiciones en el rango de 100 ppm pueden generar broncoespasmo, inflamación significativa y dificultad respiratoria.
+
+Concentraciones superiores a 300 ppm se consideran inmediatamente peligrosas para la vida o la salud (IDLH), debido al riesgo de daño pulmonar severo.
+
+Exposiciones extremadamente elevadas pueden producir edema pulmonar y compromiso respiratorio grave.
+
+El ATSDR también distingue entre exposición aguda y crónica. Las exposiciones agudas producen irritación inmediata que puede ser reversible si cesa la exposición. Sin embargo, exposiciones repetidas o prolongadas pueden inducir inflamación persistente y alteraciones funcionales del sistema respiratorio.
+
+Esta diferenciación respalda la necesidad de monitoreo continuo y registro temporal de concentraciones ambientales.
+
+### 6.1.4 Clasificación por niveles de riesgo
+
+La clasificación adoptada en este proyecto toma como referencia valores regulatorios y técnicos de organismos internacionales como OSHA y NIOSH, complementados con la información toxicológica del ATSDR (Capítulo 8: Regulations and Advisories).
+
+Entre los valores de referencia más relevantes se encuentran:
+
+OSHA Permissible Exposure Limit (PEL): 50 ppm como promedio ponderado en 8 horas.
+
+NIOSH Recommended Exposure Limit (REL): 25 ppm como promedio ponderado en 8 horas.
+
+NIOSH Immediately Dangerous to Life or Health (IDLH): 300 ppm.
+
+Con base en esta información y considerando que el prototipo está orientado a monitoreo ambiental y no a certificación ocupacional, se establece la siguiente clasificación operativa:
+
+Nivel Aceptable: Concentraciones por debajo de 25 ppm.
+Nivel de Precaución: Entre 25 y 50 ppm.
+Nivel Alto: Entre 50 y 300 ppm.
+Nivel Crítico: Igual o superior a 300 ppm.
+
+Esta clasificación permite traducir datos crudos del sensor en estados comprensibles para el usuario y activar alertas locales cuando el riesgo potencial se incrementa.
+
+### 6.1.5 Implicaciones para el diseño del sistema de alerta
+
+La evidencia toxicológica indica que los efectos del NH₃ pueden manifestarse rápidamente tras la exposición. Por lo tanto, el sistema implementa:
+
+Lectura continua mediante el MQ-135.
+Filtrado por promedio móvil para reducir ruido.
+Clasificación automática por rangos.
+Activación inmediata de alerta sonora y visual ante niveles Alto o Crítico.
+
+El diseño privilegia la detección temprana de incrementos significativos, considerando que el riesgo no depende únicamente de exposiciones extremas, sino también de concentraciones intermedias sostenidas.
 
 ## 6.2 PM10 / PM2.5 / PM1 — Marco teórico y clasificación
 ### 6.2.1 Caracterización física y comportamiento biológico de las fracciones de material particulado
