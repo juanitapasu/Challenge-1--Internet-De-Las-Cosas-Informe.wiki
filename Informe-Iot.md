@@ -650,7 +650,7 @@ Este modelo muestra:
 - Módulos internos: adquisición, preprocesamiento, clasificación y gestión de actuadores.
 - Actuadores: LCD y buzzer.
 
-![Diagrama de Componentes](<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/6818fbbf-93a4-4e3a-b09d-36404ebb738e" />)
+![Diagrama de Componentes](https://github.com/juanitapasu/Challenge-1--Internet-De-Las-Cosas-Informe/blob/main/monitoreo_calidad_aire.png?raw=true)
 
 ### Descripción
 
