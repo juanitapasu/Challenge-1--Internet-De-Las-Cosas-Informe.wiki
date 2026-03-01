@@ -330,6 +330,8 @@ Previo al entrenamiento, los datos fueron sometidos a:
 
 El entrenamiento del modelo se realizó de manera offline (fuera del microcontrolador) utilizando herramientas de análisis en entorno de cómputo externo. Posteriormente, los centroides resultantes fueron exportados para su implementación en el ESP32.
 
+El conjunto de datos utilizado para el entrenamiento corresponde al DigitalExposome Dataset disponible en Mendeley Data [7], el cual contiene registros multivariables de contaminantes atmosféricos y condiciones meteorológicas.
+
 ---
 
 ### 5.5.3 Modelo de Clustering (K-means)
@@ -649,3 +651,5 @@ T --> (Extraer archivo CSV de SD)
 [5] Occupational Safety and Health Administration (OSHA), Permissible Exposure Limits for Ammonia, Code of Federal Regulations.
 
 [6] National Institute for Occupational Safety and Health (NIOSH), Immediately Dangerous to Life or Health Concentrations (IDLH) for Ammonia.
+
+[7] A. Elgendi et al., “DigitalExposome Dataset: Multivariate Environmental Exposure Data Including Particulate Matter and Atmospheric Conditions,” Mendeley Data, vol. 1, 2025. DOI: 10.17632/mbwxy48223.1. Available: https://data.mendeley.com/datasets/mbwxy48223/1. Accessed: Mar. 2026.
