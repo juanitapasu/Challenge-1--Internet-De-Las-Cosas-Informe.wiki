@@ -293,6 +293,180 @@ La combinación de estos componentes permite:
 
 La selección de materiales es coherente con los objetivos técnicos, las restricciones del reto y el enfoque de diseño ingenieril aplicado.
 
+## 5.5 Sistema Inteligente de Clasificación Multivariable
+
+### 5.5.1 Motivación y Enfoque
+
+Aunque el sistema puede operar con umbrales fijos basados en referencias regulatorias (OSHA, NIOSH, OMS), el comportamiento ambiental presenta variabilidad dinámica y relaciones multivariables que no siempre pueden capturarse mediante límites estáticos.
+
+Con el fin de robustecer la clasificación del estado del aire, se implementó un sistema inteligente basado en:
+
+- Clustering no supervisado (K-means).
+- Sistema de votación ponderada.
+- Índice de cambio dinámico.
+- Flags regulatorias de superación crítica.
+
+Este enfoque permite integrar múltiples variables ambientales y adaptar la decisión final a patrones estadísticos reales observados en los datos.
+
+---
+
+### 5.5.2 Dataset y Proceso de Entrenamiento
+
+El modelo fue entrenado utilizando un conjunto de 42.437 registros históricos que contienen variables ambientales tales como:
+
+- NH₃ (estimación relativa).
+- PM10.
+- PM2.5.
+- PM1.
+- Humedad relativa.
+- Temperatura.
+- Presión atmosférica.
+
+Previo al entrenamiento, los datos fueron sometidos a:
+
+- Limpieza y eliminación de valores atípicos extremos.
+- Normalización de variables para evitar dominancia por escala.
+- Verificación de consistencia estadística.
+
+El entrenamiento del modelo se realizó de manera offline (fuera del microcontrolador) utilizando herramientas de análisis en entorno de cómputo externo. Posteriormente, los centroides resultantes fueron exportados para su implementación en el ESP32.
+
+---
+
+### 5.5.3 Modelo de Clustering (K-means)
+
+Se empleó el algoritmo K-means con k = 3 clusters, buscando segmentar los estados ambientales en tres categorías estadísticas diferenciadas.
+
+El algoritmo minimiza la suma de distancias cuadráticas dentro de cada cluster:
+
+J = Σ ||xᵢ − μⱼ||²
+
+donde:
+
+- xᵢ representa una observación multivariable.
+- μⱼ representa el centroide del cluster j.
+
+Cada nueva medición es asignada al cluster cuyo centroide minimiza la distancia euclidiana.
+
+Posteriormente, los clusters fueron ordenados según la magnitud promedio de concentración contaminante y mapeados semánticamente a:
+
+- Cluster 1 → Estado Aceptable
+- Cluster 2 → Estado Precaución
+- Cluster 3 → Estado Alto
+
+Este proceso transforma una segmentación matemática en una clasificación interpretable para el usuario.
+
+---
+
+### 5.5.4 Sistema de Votación Ponderada
+
+La decisión final del estado no depende únicamente del cluster asignado.
+
+Se implementó un sistema de votación ponderada basado en tres componentes:
+
+1. Puntuación del cluster (ClusterScore).
+2. Índice de cambio dinámico.
+3. Flags regulatorias críticas.
+
+La puntuación total se calcula como:
+
+Score_total = w1·ClusterScore + w2·IndiceCambio + w3·Flags
+
+donde:
+
+- w1, w2 y w3 son pesos definidos experimentalmente.
+- Los pesos fueron ajustados durante la fase de validación.
+
+La clasificación final se determina mediante umbrales sobre Score_total:
+
+- Score < T1 → Aceptable
+- T1 ≤ Score < T2 → Precaución
+- Score ≥ T2 → Alto
+
+Este mecanismo permite una decisión más robusta frente a ruido o fluctuaciones leves.
+
+---
+
+### 5.5.5 Índice de Cambio Dinámico
+
+El índice de cambio permite detectar incrementos abruptos en las variables ambientales.
+
+Se define como:
+
+IndiceCambio = |X_t − X_{t−1}|
+
+donde X puede representar un vector multivariable o una combinación ponderada de contaminantes.
+
+Este índice incrementa la puntuación total cuando se detectan cambios significativos, incluso si los valores absolutos aún no superan umbrales regulatorios.
+
+De esta manera, el sistema puede anticipar eventos potencialmente críticos.
+
+---
+
+### 5.5.6 Flags Regulatorias Críticas
+
+Independientemente del resultado del clustering, se implementaron flags binarias basadas en referencias regulatorias internacionales.
+
+Ejemplos:
+
+- Si NH₃ ≥ 50 ppm → Flag de advertencia.
+- Si NH₃ ≥ 300 ppm → Flag crítica.
+- Si PM2.5 supera valores guía OMS → Flag crítica.
+
+Estas flags incrementan directamente el Score_total, garantizando que concentraciones peligrosas no queden subestimadas por el modelo estadístico.
+
+---
+
+### 5.5.7 Adaptación Local del Modelo
+
+Con el fin de permitir que el sistema se adapte a diferentes entornos geográficos, se implementó un mecanismo de recalibración local.
+
+Durante la fase inicial de despliegue:
+
+1. Se recolectan N muestras del entorno específico.
+2. Se evalúa la distribución estadística local.
+3. Se ajustan centroides o parámetros de decisión si es necesario.
+
+Este proceso permite que el modelo se adapte a condiciones base distintas sin requerir reentrenamiento completo.
+
+La adaptación mejora la representatividad del modelo en contextos ambientales específicos.
+
+---
+
+### 5.5.8 Implementación en ESP32
+
+Debido a limitaciones computacionales del microcontrolador, el entrenamiento no se realiza en el dispositivo.
+
+El ESP32 únicamente ejecuta:
+
+- Cálculo de distancia a centroides.
+- Asignación de cluster.
+- Cálculo de índice de cambio.
+- Aplicación del sistema de votación.
+- Activación de estado y alerta.
+
+Esto permite mantener eficiencia computacional y baja latencia.
+
+---
+
+### 5.5.9 Ventajas del Enfoque
+
+- Integración multivariable.
+- Mayor robustez frente a ruido.
+- Detección temprana de eventos dinámicos.
+- Adaptabilidad local.
+- Interpretabilidad mediante mapeo semántico de clusters.
+
+---
+
+### 5.5.10 Limitaciones
+
+- Dependencia de la calidad del dataset inicial.
+- Sensibilidad a la inicialización del algoritmo K-means.
+- No es un modelo predictivo, sino clasificatorio.
+- No sustituye sistemas certificados de monitoreo ambiental.
+
+El sistema está orientado a monitoreo preventivo inteligente de bajo costo.
+
 ---
 
 # 6. Clasificación y Justificación de Contaminantes
