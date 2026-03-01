@@ -17,7 +17,7 @@ Fecha: Marzo 2026
 
 La contaminación del aire representa un riesgo relevante para la salud pública debido a su relación con enfermedades respiratorias y cardiovasculares. En Sabana Centro (Cundinamarca), actividades agropecuarias e industriales pueden incrementar la presencia de contaminantes atmosféricos, incluyendo gases irritantes y material particulado.
 
-Este proyecto presenta un prototipo IoT **autónomo** y **de bajo costo** para monitoreo **in situ**, basado en un **ESP32** y sensores ambientales. El sistema integra: (i) **MQ-135** para gases (en esta fase se analiza principalmente **NH₃** como gas objetivo), (ii) **BME280** para variables meteorológicas (temperatura, humedad y presión), (iii) **LCD** para visualización local en tiempo real, (iv) almacenamiento local en **microSD**, y (v) mecanismo de alerta local (buzzer/indicador).
+Este proyecto presenta un prototipo IoT **autónomo** y **de bajo costo** para monitoreo **in situ**, basado en un **ESP32** y sensores ambientales. El sistema integra: (i) **MQ-135** para gases (en esta fase se analiza principalmente **NH₃** como gas objetivo), (ii) **BME280** para variables meteorológicas (temperatura, humedad y presión), (iii) **LCD** para visualización local en tiempo real, y (v) mecanismo de alerta local (buzzer/indicador).
 
 La solución clasifica el riesgo según umbrales de referencia (OMS/OSHA) y genera alertas tempranas localmente, cumpliendo con la restricción del reto: **sin redes externas de comunicación**.
 
@@ -37,7 +37,7 @@ Diseñar e implementar un prototipo IoT de bajo costo para monitoreo de calidad 
 
 ### Objetivos específicos
 - Integrar sensores MQ-135 y BME280 con ESP32.
-- Implementar visualización local (LCD) y registro local (microSD).
+- Implementar visualización local (LCD).
 - Definir umbrales de clasificación para NH₃ y marco de referencia para PM.
 - Validar el funcionamiento mediante pruebas controladas y repetibles.
 - Documentar el diseño y validación en formato Wiki.
@@ -52,7 +52,6 @@ Diseñar e implementar un prototipo IoT de bajo costo para monitoreo de calidad 
   - Temperatura, humedad y presión (BME280)
 - Clasificación de riesgo para NH₃ por rangos.
 - Visualización local en LCD.
-- Registro local en microSD (timestamp + variables).
 - Alerta local (buzzer/indicador) ante niveles críticos.
 - Operación autónoma sin conectividad externa.
 
@@ -66,7 +65,6 @@ Diseñar e implementar un prototipo IoT de bajo costo para monitoreo de calidad 
 - RF-02: Leer BME280 (T, HR, P) y actualizar en pantalla.
 - RF-03: Clasificar estado del aire según umbrales configurables.
 - RF-04: Activar alerta local ante estado “Alto/Crítico”.
-- RF-05: Guardar mediciones en microSD con formato CSV.
 
 ## 3.4 Requerimientos no funcionales (RNF)
 - RNF-01: Bajo costo y fácil replicación (componentes comerciales).
@@ -88,26 +86,19 @@ Diseñar e implementar un prototipo IoT de bajo costo para monitoreo de calidad 
 
 ## 4.1 Diagrama de bloques
 
-**Alimentación**
-- Fuente 5V → Botón → LM2596 (buck) → 3.3V estable
+El siguiente diagrama representa la arquitectura general del sistema IoT desarrollado, incluyendo módulos de alimentación, adquisición de datos, procesamiento y generación de alertas locales.
 
-**Procesamiento**
-- ESP32 (adquisición, procesamiento, clasificación, UI, logging)
+![alt](url)
 
-**Sensores**
-- MQ-135 → ADC (lectura analógica)
-- BME280 → I2C (SDA/SCL)
+El sistema se compone de cuatro subsistemas principales:
+- Módulo de alimentación: fuente de 5V y regulación a 3.3V.
+- Módulo de adquisición: MQ-135 (ADC) y BME280 (I2C).
+- Módulo de procesamiento: ESP32 con clasificación inteligente.
+- Módulo de salida: LCD I2C y buzzer de alerta.
 
-**Actuación/Salida**
-- LCD I2C (visualización)
-- Buzzer/indicador (alarma local)
-
-**Persistencia**
-- MicroSD → SPI (MISO/MOSI/SCK/CS)
 
 ## 4.2 Interfaces de comunicación
 - I2C: BME280 y LCD (bus compartido)
-- SPI: microSD
 - ADC: MQ-135 (entrada analógica)
 - GPIO: buzzer/LED (salida digital)
 
@@ -121,7 +112,7 @@ Diseñar e implementar un prototipo IoT de bajo costo para monitoreo de calidad 
 - M3 — Conversión/Estimación: estimación relativa/ppm de NH₃ (modelo calibrable)
 - M4 — Clasificación: asignación de estado (Aceptable/Precaución/Alto/Crítico)
 - M5 — UI: actualización LCD (valores + estado)
-- M6 — Logging: escritura CSV a SD (timestamp, NH₃, T, HR, P, estado)
+- M6 — Registro en puerto serial para depuración y validación experimental
 - M7 — Alarmas: buzzer según estado
 
 ## 5.2 Criterios de diseño adoptados
@@ -631,7 +622,6 @@ U --> (Recibir alerta local)
 
 T --> (Configurar umbrales)
 T --> (Iniciar prueba de validación)
-T --> (Extraer archivo CSV de SD)
 
 (Ver mediciones en LCD) ..> (Medir variables) : incluye
 (Recibir alerta local) ..> (Clasificar calidad) : incluye
