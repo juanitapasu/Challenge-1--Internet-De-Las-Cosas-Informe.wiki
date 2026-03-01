@@ -47,38 +47,87 @@ Diseñar e implementar un prototipo IoT de bajo costo para monitoreo de calidad 
 # 3. Alcance y Restricciones
 
 ## 3.1 Alcance (incluye)
+
+El sistema IoT desarrollado incluye las siguientes capacidades funcionales:
+
 - Medición in situ de:
-  - NH₃ (aproximación mediante MQ-135)
-  - Temperatura, humedad y presión (BME280)
-- Clasificación de riesgo para NH₃ por rangos.
-- Visualización local en LCD.
-- Alerta local (buzzer/indicador) ante niveles críticos.
-- Operación autónoma sin conectividad externa.
+  - Material particulado PM1, PM2.5 y PM10 mediante sensor SEN0177.
+  - NH₃ (estimación relativa mediante MQ-135).
+  - Temperatura, humedad y presión atmosférica mediante BME280.
+- Procesamiento local de datos en el ESP32.
+- Filtrado y normalización de señales para estabilización de lecturas.
+- Clasificación del estado de la calidad del aire mediante:
+  - Umbrales regulatorios de referencia.
+  - Modelo de clasificación inteligente (K-means + votación ponderada).
+- Visualización local de variables ambientales y estado en pantalla LCD I2C.
+- Generación de alerta sonora mediante buzzer ante estados Alto o Crítico.
+- Operación completamente autónoma sin dependencia de redes externas.
 
-## 3.2 Fuera de alcance 
-- Medición directa de PM2.5/PM10/PM1 (requiere sensor dedicado de partículas).
-- Reporte a nube / app móvil / panel web en tiempo real.
-- Certificación metrológica o cumplimiento regulatorio oficial.
+---
 
-## 3.3 Requerimientos funcionales (RF)
-- RF-01: Leer MQ-135 y estimar concentración relativa/ppm de NH₃.
-- RF-02: Leer BME280 (T, HR, P) y actualizar en pantalla.
-- RF-03: Clasificar estado del aire según umbrales configurables.
-- RF-04: Activar alerta local ante estado “Alto/Crítico”.
+## 3.2 Fuera de alcance
 
-## 3.4 Requerimientos no funcionales (RNF)
-- RNF-01: Bajo costo y fácil replicación (componentes comerciales).
-- RNF-02: Robustez ante variaciones de alimentación (regulación LM2596).
-- RNF-03: Lecturas estables (filtrado por promedio móvil).
-- RNF-04: Latencia de actualización ≤ 2 s (LCD/alarma).
+El proyecto no incluye:
 
-## 3.5 Restricciones de diseño
-- Técnicas: ESP32 como MCU, sin Raspberry Pi; sin redes externas.
-- Económicas: sensores y módulos de bajo costo (MQ-135, BME280, LCD).
-- Regulatorias: usar umbrales como referencia (OMS/OSHA) sin afirmar certificación.
-- Espacio: montaje en protoboard/caja compacta para pruebas.
-- Escalabilidad: permitir añadir sensor PM dedicado en versión futura.
-- Temporales: entregar prototipo funcional + documentación + validación según cronograma del curso.
+- Envío de datos a la nube o integración con plataformas IoT externas.
+- Desarrollo de aplicación móvil o dashboard web en tiempo real.
+- Certificación metrológica oficial o cumplimiento normativo regulatorio formal.
+- Implementación de modelos predictivos avanzados (el sistema realiza clasificación, no predicción).
+- Integración con sistemas gubernamentales de monitoreo ambiental.
+
+---
+
+## 3.3 Requerimientos Funcionales (RF)
+
+- **RF-01:** Leer concentraciones de PM1, PM2.5 y PM10 desde el sensor SEN0177.
+- **RF-02:** Leer señal analógica del MQ-135 y estimar concentración relativa de NH₃.
+- **RF-03:** Leer temperatura, humedad y presión desde el BME280.
+- **RF-04:** Ejecutar filtrado y normalización de señales.
+- **RF-05:** Clasificar el estado ambiental mediante el modelo implementado.
+- **RF-06:** Mostrar en LCD las variables medidas y el estado clasificado.
+- **RF-07:** Activar alerta sonora cuando el estado sea Alto o Crítico.
+- **RF-08:** Permitir ajuste de umbrales durante fase de validación experimental.
+
+---
+
+## 3.4 Requerimientos No Funcionales (RNF)
+
+- **RNF-01:** Bajo costo y facilidad de replicación con componentes comerciales.
+- **RNF-02:** Operación autónoma sin conectividad a internet.
+- **RNF-03:** Robustez ante variaciones de alimentación eléctrica.
+- **RNF-04:** Estabilidad de lectura mediante filtrado por promedio móvil.
+- **RNF-05:** Latencia de actualización menor o igual a 2 segundos.
+- **RNF-06:** Arquitectura modular que facilite mantenimiento y escalabilidad.
+
+---
+
+## 3.5 Restricciones de Diseño
+
+### Técnicas
+- Uso obligatorio de ESP32 como microcontrolador principal.
+- Integración de sensores de bajo costo (SEN0177, MQ-135, BME280).
+- Procesamiento completamente local sin servicios en la nube.
+
+### Económicas
+- Presupuesto limitado acorde a un prototipo académico.
+- Selección de componentes comerciales ampliamente disponibles.
+
+### Regulatorias
+- Uso de umbrales OMS, OSHA y NIOSH únicamente como referencia técnica.
+- El sistema no constituye instrumento certificado de medición ambiental.
+
+### Espacio y Montaje
+- Implementación en protoboard o carcasa compacta.
+- Diseño portable para pruebas en campo.
+
+### Escalabilidad
+- Arquitectura preparada para:
+  - Integración futura con almacenamiento SD.
+  - Incorporación de conectividad IoT.
+  - Implementación de modelos predictivos más avanzados.
+
+### Temporales
+- Desarrollo, validación y documentación dentro del cronograma académico del curso.
 
 ---
 
@@ -671,7 +720,7 @@ El diagrama de secuencia describe el comportamiento dinámico del sistema ante u
 
 Escenario representado: detección de incremento significativo de NH₃.
 
-**[Inserte aquí la imagen del Diagrama de Secuencia]**
+![Diagrama de Secuencia](https://github.com/juanitapasu/Challenge-1--Internet-De-Las-Cosas-Informe/blob/main/diagrama_secuencia.png?raw=true)
 
 ### Descripción del flujo
 
@@ -713,3 +762,87 @@ El modelado UML fortalece la documentación técnica del proyecto al proporciona
 [6] National Institute for Occupational Safety and Health (NIOSH), Immediately Dangerous to Life or Health Concentrations (IDLH) for Ammonia.
 
 [7] A. Elgendi et al., “DigitalExposome Dataset: Multivariate Environmental Exposure Data Including Particulate Matter and Atmospheric Conditions,” Mendeley Data, vol. 1, 2025. DOI: 10.17632/mbwxy48223.1. Available: https://data.mendeley.com/datasets/mbwxy48223/1. Accessed: Mar. 2026.
+
+
+# 9. Declaración de Uso de Inteligencia Artificial
+
+## 9.1 Herramientas de IA Utilizadas
+
+Durante el desarrollo del proyecto se emplearon herramientas de Inteligencia Artificial generativa como apoyo en actividades de documentación, estructuración conceptual y revisión técnica.
+
+Herramienta principal utilizada:
+
+- ChatGPT (modelo de lenguaje generativo basado en arquitectura Transformer).
+
+La herramienta fue utilizada como apoyo académico y no como sustituto del análisis ingenieril ni del desarrollo experimental.
+
+---
+
+## 9.2 Propósito del Uso de IA
+
+La IA fue empleada específicamente para:
+
+- Apoyo en redacción técnica y mejora de coherencia documental.
+- Estructuración formal de secciones del informe en formato Markdown.
+- Generación de borradores iniciales de diagramas UML (descripción textual).
+- Revisión de consistencia entre secciones (alcance, arquitectura, requerimientos).
+- Sugerencias de mejora en claridad conceptual y estructura académica.
+
+No se utilizó IA para:
+
+- Generar datos experimentales.
+- Fabricar resultados.
+- Sustituir validación empírica.
+- Automatizar el entrenamiento del modelo implementado en el sistema.
+
+---
+
+## 9.3 Ejemplos de Prompts Utilizados
+
+Algunos ejemplos representativos de instrucciones dadas a la herramienta fueron:
+
+- “Redacta la sección de alcance y restricciones corrigiendo inconsistencias.”
+- “Crea un prompt para generar un diagrama UML de secuencia formal.”
+- “Revisa este diagrama y señala errores UML.”
+
+Los prompts fueron específicos, técnicos y orientados a mejorar la calidad estructural del documento.
+
+---
+## 9.4 links de los chats
+
+- Revisión de la wiki: https://chatgpt.com/share/e/69a4a59e-c860-800e-ab1d-667a6d107525
+- Creación de Imágenes: https://chatgpt.com/share/e/69a4a5be-1a30-800e-b5fd-ae311af6d521
+- Creación de Imágenes: https://chatgpt.com/share/e/69a4a5be-1a30-800e-b5fd-ae311af6d521
+
+---
+
+## 9.5 Validación de la Información Generada
+
+Toda la información producida mediante IA fue sometida a un proceso de validación que incluyó:
+
+1. Revisión manual por los integrantes del equipo.
+2. Verificación contra fuentes académicas citadas en la bibliografía.
+3. Contraste con documentación oficial de:
+   - OMS
+   - OSHA
+   - NIOSH
+   - ATSDR
+4. Validación experimental directa en el prototipo físico.
+5. Ajustes y correcciones posteriores a cada sugerencia generada por IA.
+
+En ningún caso se incorporó contenido sin revisión crítica previa.
+
+---
+
+## 9.6 Consideraciones Éticas y Académicas
+
+El uso de IA se realizó bajo principios de:
+
+- Transparencia.
+- Responsabilidad académica.
+- Validación independiente.
+- No sustitución del razonamiento ingenieril propio.
+
+El diseño del sistema, la implementación del código, la integración de hardware y la validación experimental fueron desarrollados directamente por el equipo.
+
+La IA fue utilizada exclusivamente como herramienta de apoyo para mejorar la calidad estructural y comunicativa del documento.
