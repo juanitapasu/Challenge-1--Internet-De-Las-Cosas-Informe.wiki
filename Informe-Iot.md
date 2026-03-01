@@ -134,6 +134,165 @@ Diseñar e implementar un prototipo IoT de bajo costo para monitoreo de calidad 
 - Buenas prácticas de sistemas embebidos: estabilidad de alimentación, desacople, registro de datos, pruebas repetibles.
 - Referencia de umbrales: OMS (PM) y OSHA/ACGIH/IDLH (NH₃) como guía.
 
+# 5.4 Componentes de Hardware y Justificación Técnica (BOM)
+
+## 5.4.1 Introducción
+
+La selección de los componentes de hardware se realizó bajo criterios de bajo costo, disponibilidad comercial, facilidad de integración con microcontroladores embebidos y cumplimiento de las restricciones técnicas del reto (operación autónoma, sin redes de comunicación externas y con alerta física in situ).
+
+Cada componente fue elegido considerando su contribución directa a los requerimientos funcionales del sistema:
+
+- Medición de contaminantes gaseosos.
+- Medición de variables meteorológicas.
+- Procesamiento y clasificación en tiempo real.
+- Generación de alerta física local.
+- Visualización directa de resultados.
+
+---
+
+## 5.4.2 Tabla de Componentes (Bill of Materials – BOM)
+
+| Componente | Modelo | Función en el sistema | Interfaz | Voltaje de operación | Justificación técnica |
+|------------|--------|----------------------|----------|----------------------|----------------------|
+| Microcontrolador | ESP32 | Procesamiento, adquisición, clasificación y control de alertas | ADC, I2C, GPIO | 3.3V | Integra ADC de 12 bits, múltiples interfaces digitales y capacidad de procesamiento suficiente para filtrado y lógica de clasificación. Bajo costo y amplia documentación. |
+| Sensor de gas | MQ-135 | Detección aproximada de NH₃ | Analógico (ADC) | 5V (módulo) | Sensor semiconductor de bajo costo con sensibilidad a amoníaco. Permite estimación relativa de concentración en entornos ambientales. |
+| Sensor ambiental | BME280 (GY-BME280) | Medición de temperatura, humedad y presión | I2C | 3.3V | Integra tres variables meteorológicas clave en un solo módulo, facilitando el análisis de condiciones atmosféricas que afectan la dispersión de contaminantes. |
+| Actuador de alerta | Buzzer activo 5V | Generación de alerta sonora in situ | GPIO digital | 5V | Permite notificación inmediata ante niveles críticos, cumpliendo la restricción de alerta física sin red de comunicaciones. |
+| Fuente de alimentación | Adaptador 5V – 3A | Alimentación estable del sistema | — | 5V | Proporciona margen de corriente suficiente para ESP32, sensores y actuadores, evitando inestabilidad eléctrica. |
+
+---
+
+## 5.4.3 Justificación Ingenieril de Selección
+
+### ESP32
+
+El ESP32 fue seleccionado como sistema embebido principal debido a:
+
+- ADC de 12 bits para lectura analógica del MQ-135.
+- Soporte nativo para I2C requerido por el BME280.
+- Capacidad de procesamiento suficiente para implementar filtrado por promedio móvil y lógica de clasificación.
+- Bajo costo y amplia comunidad técnica.
+- Operación a 3.3V compatible con sensores digitales modernos.
+
+Esta selección cumple con la restricción del reto de emplear un microcontrolador embebido y permite procesamiento completamente local sin dependencia de conectividad externa.
+
+---
+
+### MQ-135 (Sensor de NH₃)
+
+El MQ-135 es un sensor de gas basado en óxido metálico (MOS) sensible a NH₃ y otros compuestos volátiles.
+
+Fue seleccionado porque:
+
+- Permite estimación relativa de concentración de amoníaco.
+- Es económicamente accesible.
+- Se integra fácilmente mediante entrada analógica.
+
+Dado que la región Sabana Centro presenta actividad agropecuaria e industrial, la medición de NH₃ es coherente con posibles fuentes locales de emisión.
+
+El sistema está orientado a monitoreo preventivo y no a certificación metrológica, por lo que el uso de un sensor de bajo costo es técnicamente justificable dentro del alcance del proyecto.
+
+---
+
+### BME280 (Temperatura, Humedad y Presión)
+
+El BME280 mide:
+
+- Temperatura
+- Humedad relativa
+- Presión atmosférica
+
+Su inclusión responde a criterios técnicos:
+
+1. La humedad influye en la respuesta del MQ-135.
+2. La temperatura afecta procesos de dispersión de contaminantes.
+3. La presión atmosférica se relaciona con estabilidad del aire e inversiones térmicas.
+
+La medición de estas variables permite contextualizar la concentración de contaminantes y fortalecer la etapa de análisis experimental.
+
+---
+
+### Buzzer Activo 5V
+
+El reto exige notificación in situ sin uso de redes de comunicación.
+
+El buzzer activo 5V permite:
+
+- Generar alerta inmediata.
+- Señalización auditiva ante niveles Alto o Crítico.
+- Cumplir el requerimiento funcional de alerta física.
+
+---
+
+### Fuente 5V – 3A
+
+El MQ-135 incorpora una resistencia calefactora que incrementa el consumo eléctrico.
+
+La selección de una fuente 5V – 3A garantiza:
+
+- Estabilidad de voltaje.
+- Margen de corriente suficiente.
+- Reducción de ruido eléctrico.
+- Operación continua sin reinicios del sistema.
+
+---
+
+## 5.4.4 Consideraciones Eléctricas y Compatibilidad de Voltajes
+
+El sistema presenta dos dominios de voltaje:
+
+- 3.3V: ESP32 y BME280.
+- 5V: MQ-135 y buzzer.
+
+Consideraciones implementadas:
+
+- Tierra común (GND compartido).
+- El buzzer de 5V es controlado mediante una etapa de conmutación (transistor o MOSFET), evitando conectar directamente el GPIO de 3.3V a una carga de 5V.
+- Filtrado por software para mitigar ruido en la señal analógica.
+- Tiempo de precalentamiento del MQ-135 antes de iniciar mediciones válidas.
+
+Estas decisiones mejoran la estabilidad de las lecturas y protegen el microcontrolador.
+
+---
+
+## 5.4.5 Asignación de Pines
+
+| Función | Pin ESP32 | Tipo |
+|----------|-----------|------|
+| MQ-135 | GPIO configurado como ADC | Entrada analógica |
+| BME280 SDA | GPIO I2C | Comunicación I2C |
+| BME280 SCL | GPIO I2C | Comunicación I2C |
+| Buzzer | GPIO digital | Salida digital |
+
+La asignación fue definida considerando disponibilidad de ADC y compatibilidad con el bus I2C.
+
+---
+
+## 5.4.6 Limitaciones Técnicas del Hardware
+
+Es importante reconocer las siguientes limitaciones:
+
+- El MQ-135 presenta sensibilidad cruzada a múltiples gases.
+- Las mediciones no son equivalentes a estaciones certificadas.
+- La respuesta del sensor se ve afectada por humedad y temperatura.
+- Requiere precalentamiento para estabilización.
+
+El sistema está diseñado como herramienta de monitoreo preventivo comunitario, no como instrumento regulatorio.
+
+---
+
+## 5.4.7 Conexión con el Diseño del Sistema
+
+La combinación de estos componentes permite:
+
+- Capturar señales ambientales críticas.
+- Procesarlas localmente.
+- Clasificar el nivel de riesgo.
+- Generar alerta física inmediata.
+- Cumplir la restricción de no utilizar redes externas.
+
+La selección de materiales es coherente con los objetivos técnicos, las restricciones del reto y el enfoque de diseño ingenieril aplicado.
+
 ---
 
 # 6. Clasificación y Justificación de Contaminantes
