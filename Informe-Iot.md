@@ -609,24 +609,94 @@ Aunque en esta fase del proyecto no se implementa medición directa de PM2.5, PM
 
 ---
 
-# 7. UML
+# 7. Modelado UML
 
-## 7.1 Casos de uso (UML)
-```mermaid
-usecaseDiagram
-actor Usuario as U
-actor Tecnico as T
+El modelado UML permite describir formalmente la estructura y el comportamiento del sistema IoT desarrollado. En esta sección se presentan los principales diagramas utilizados para representar las interacciones externas, la arquitectura lógica interna y el flujo dinámico de operación del sistema.
 
-U --> (Ver mediciones en LCD)
-U --> (Recibir alerta local)
+Los diagramas aquí presentados son coherentes con la arquitectura definida en el diagrama de bloques y con el desarrollo modular descrito en la sección 5.
 
-T --> (Configurar umbrales)
-T --> (Iniciar prueba de validación)
+---
 
-(Ver mediciones en LCD) ..> (Medir variables) : incluye
-(Recibir alerta local) ..> (Clasificar calidad) : incluye
-(Extraer archivo CSV de SD) ..> (Registrar en SD) : incluye
-```
+## 7.1 Diagrama de Casos de Uso
+
+El diagrama de casos de uso representa las interacciones entre los actores externos y el sistema.
+
+Actores identificados:
+
+- **Usuario:** Persona que consulta las mediciones ambientales y recibe alertas.
+- **Técnico:** Responsable de configuración, ajustes de umbrales y validación experimental.
+
+**[Inserte aquí la imagen del Diagrama de Casos de Uso]**
+
+### Descripción
+
+- El usuario puede visualizar en tiempo real las mediciones ambientales en la pantalla LCD.
+- El usuario recibe alertas sonoras cuando el sistema detecta niveles altos o críticos.
+- El técnico puede configurar los umbrales de clasificación.
+- El técnico puede iniciar pruebas controladas para validar el funcionamiento del prototipo.
+
+Este diagrama evidencia que el sistema opera de manera autónoma, pero permite interacción técnica para calibración y validación.
+
+---
+
+## 7.2 Diagrama de Componentes
+
+El diagrama de componentes representa la estructura lógica interna del sistema y la relación entre sus módulos de software y hardware.
+
+Este modelo muestra:
+
+- Sensores (MQ-135 y BME280).
+- ESP32 como unidad central de procesamiento.
+- Módulos internos: adquisición, preprocesamiento, clasificación y gestión de actuadores.
+- Actuadores: LCD y buzzer.
+
+**[Inserte aquí la imagen del Diagrama de Componentes]**
+
+### Descripción
+
+El sistema está estructurado en módulos desacoplados:
+
+1. **Adquisición de datos:** Captura señales del MQ-135 (ADC) y BME280 (I2C).
+2. **Preprocesamiento:** Aplica filtrado y normalización para estabilizar lecturas.
+3. **Clasificación inteligente:** Ejecuta el modelo K-means y el sistema de votación ponderada.
+4. **Gestión de actuadores:** Controla la actualización de la LCD y la activación del buzzer.
+
+Esta arquitectura modular facilita el mantenimiento, la escalabilidad y la validación independiente de cada componente.
+
+---
+
+## 7.3 Diagrama de Secuencia
+
+El diagrama de secuencia describe el comportamiento dinámico del sistema ante un evento de variación en la concentración de contaminantes.
+
+Escenario representado: detección de incremento significativo de NH₃.
+
+**[Inserte aquí la imagen del Diagrama de Secuencia]**
+
+### Descripción del flujo
+
+1. El sensor MQ-135 detecta una variación en la concentración de gas.
+2. El ESP32 realiza la lectura analógica.
+3. Se ejecuta el filtrado y normalización de la señal.
+4. Se calcula la clasificación mediante el modelo implementado.
+5. Se determina el estado ambiental.
+6. Se actualiza la pantalla LCD.
+7. Si el nivel es Alto o Crítico, se activa el buzzer como alerta sonora.
+
+Este diagrama permite visualizar la lógica temporal del sistema y la interacción entre sensores, procesamiento y actuadores.
+
+---
+
+## 7.4 Coherencia del Modelado UML
+
+Los diagramas UML presentados son consistentes con:
+
+- El diagrama de bloques del sistema.
+- La arquitectura modular definida en el desarrollo del software.
+- La restricción de operación sin redes externas.
+- El procesamiento completamente local en el ESP32.
+
+El modelado UML fortalece la documentación técnica del proyecto al proporcionar una representación estructural y comportamental formal del sistema desarrollado.
 
 # 8. Bibliografía
 
