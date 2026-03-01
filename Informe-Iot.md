@@ -626,7 +626,7 @@ Actores identificados:
 - **Usuario:** Persona que consulta las mediciones ambientales y recibe alertas.
 - **Técnico:** Responsable de configuración, ajustes de umbrales y validación experimental.
 
-**[Inserte aquí la imagen del Diagrama de Casos de Uso]**
+![Diagrama de Casos de Uso](https://github.com/juanitapasu/Challenge-1--Internet-De-Las-Cosas-Informe/blob/main/mpnitoreo_de_aire.png?raw=true)
 
 ### Descripción
 
