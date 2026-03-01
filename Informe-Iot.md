@@ -88,7 +88,7 @@ Diseñar e implementar un prototipo IoT de bajo costo para monitoreo de calidad 
 
 El siguiente diagrama representa la arquitectura general del sistema IoT desarrollado, incluyendo módulos de alimentación, adquisición de datos, procesamiento y generación de alertas locales.
 
-![Diagrama de bloques](diagrama_de_bloques.png)
+![Diagrama de bloques](https://github.com/juanitapasu/Challenge-1--Internet-De-Las-Cosas-Informe/blob/main/diagrama_de_bloques.png?raw=true)
 
 El sistema se compone de cuatro subsistemas principales:
 - Módulo de alimentación: fuente de 5V y regulación a 3.3V.
