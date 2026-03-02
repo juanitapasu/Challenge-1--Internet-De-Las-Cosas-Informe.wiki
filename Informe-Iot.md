@@ -662,6 +662,7 @@ La evidencia epidemiológica y mecanística respalda la necesidad de:
 - Clasificación basada en umbrales internacionales.
 
 Aunque el prototipo actual prioriza NH₃, el marco teórico fundamenta la integración futura de sensores específicos de PM para ampliar la evaluación integral de calidad del aire.
+
 ---
 
 ### 6.2.2 Evidencia epidemiológica del impacto del PM en mortalidad
