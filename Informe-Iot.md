@@ -794,16 +794,102 @@ Este diagrama permite visualizar la lógica temporal del sistema y la interacci�
 
 ---
 
-## 7.4 Coherencia del Modelado UML
+## 7.4 Diagrama Eléctrico del Sistema
 
-Los diagramas UML presentados son consistentes con:
+El diagrama eléctrico representa la implementación física del sistema IoT, mostrando las conexiones reales entre sensores, microcontrolador, actuadores y fuente de alimentación. 
 
-- El diagrama de bloques del sistema.
-- La arquitectura modular definida en el desarrollo del software.
-- La restricción de operación sin redes externas.
-- El procesamiento completamente local en el ESP32.
+Este esquema complementa los diagramas UML anteriores, ya que traduce la arquitectura lógica en una configuración eléctrica concreta, evidenciando compatibilidad de voltajes, interfaces de comunicación y distribución de potencia.
 
-El modelado UML fortalece la documentación técnica del proyecto al proporcionar una representación estructural y comportamental formal del sistema desarrollado.
+---
+
+![Diagrama Eléctrico del Sistema](https://github.com/juanitapasu/Challenge-1--Internet-De-Las-Cosas-Informe/blob/main/plano_electrico.jpeg?raw=true)
+
+---
+
+### 7.4.1 Dominio de Alimentación
+
+El sistema opera con una fuente principal de **5V**, desde la cual se establecen dos dominios eléctricos diferenciados:
+
+- **5V:** SEN0177, MQ-135, buzzer y LCD.
+- **3.3V:** ESP32 y BME280.
+
+Todos los módulos comparten **tierra común (GND)** para asegurar referencia eléctrica estable y evitar diferencias de potencial que puedan introducir ruido o errores de medición.
+
+El MQ-135 requiere 5V debido a su resistencia calefactora interna. El BME280 opera a 3.3V, compatible directamente con la lógica del ESP32.
+
+---
+
+### 7.4.2 Conexión del Sensor de Material Particulado (SEN0177)
+
+El SEN0177 utiliza comunicación **UART**:
+
+- TX del sensor → RX del ESP32 (GPIO 17)
+- RX del sensor → TX del ESP32 (GPIO 16)
+- Alimentación: 5V
+- GND compartido
+
+La interfaz serial permite la recepción estructurada de los frames que contienen las concentraciones de PM1, PM2.5 y PM10.
+
+---
+
+### 7.4.3 Conexión del Sensor de Gas MQ-135
+
+El MQ-135 proporciona una salida analógica:
+
+- AO → GPIO configurado como **ADC** en el ESP32
+- Alimentación: 5V
+- GND compartido
+
+El ESP32 convierte la señal analógica (0–3.3V) mediante su ADC de 12 bits. Posteriormente, el valor digital es transformado en concentración estimada de NH₃ mediante modelo matemático implementado por software.
+
+---
+
+### 7.4.4 Conexión del Sensor Ambiental BME280
+
+El BME280 emplea protocolo **I2C**:
+
+- SDA → GPIO 21
+- SCL → GPIO 22
+- Alimentación: 3.3V
+- GND compartido
+
+El bus I2C es compartido con la pantalla LCD, optimizando el uso de pines digitales.
+
+---
+
+### 7.4.5 Conexión de la Pantalla LCD I2C
+
+La pantalla LCD con módulo I2C está conectada a:
+
+- SDA → GPIO 21
+- SCL → GPIO 22
+- Alimentación: 5V
+- GND compartido
+
+El adaptador I2C reduce el número de pines necesarios y simplifica la arquitectura del cableado.
+
+---
+
+### 7.4.6 Conexión del Buzzer y LED RGB
+
+- **Buzzer:** GPIO 33 (salida digital), alimentación 5V.
+- **LED RGB:** Controlado por pines digitales independientes, cada canal (R, G, B) con resistencia limitadora de aproximadamente 220 Ω.
+
+Las resistencias protegen los pines del ESP32 evitando sobrecorrientes.
+
+---
+
+### 7.4.7 Consideraciones Técnicas de Diseño
+
+El diagrama eléctrico evidencia decisiones de diseño orientadas a:
+
+- Separación clara de dominios de voltaje.
+- Protección de salidas digitales.
+- Compatibilidad entre niveles lógicos.
+- Uso eficiente de interfaces (UART, I2C, ADC).
+- Modularidad y facilidad de mantenimiento.
+
+La coherencia entre este esquema eléctrico y la arquitectura lógica del sistema valida la consistencia del diseño desde el nivel conceptual hasta la implementación física.
 
 # 8. Bibliografía
 
