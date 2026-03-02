@@ -537,109 +537,131 @@ El sistema está orientado a monitoreo preventivo inteligente de bajo costo.
 # 6. Clasificación y Justificación de Contaminantes
 
 ## 6.1 NH₃ — Justificación y clasificación
+
 ### 6.1.1 Caracterización físico-química
 
-El amoníaco (NH₃) es un gas incoloro, altamente soluble en agua, con olor penetrante característico. Debido a su alta solubilidad, al entrar en contacto con la humedad de las mucosas respiratorias forma hidróxido de amonio, una sustancia alcalina capaz de generar irritación química directa sobre tejidos biológicos.
+El amoníaco (NH₃) es un gas incoloro, altamente soluble en agua y con olor penetrante característico. Según la Organización Mundial de la Salud, “ammonia covers both the nonionized form (NH3) and the ammonium cation (NH4+) unless stated otherwise” (WHO, *Ammonia in Drinking-water*, 2003).  
 
-De acuerdo con el Toxicological Profile for Ammonia de la Agency for Toxic Substances and Disease Registry (ATSDR), las propiedades fisicoquímicas del NH₃, incluyendo su volatilidad y alta reactividad con el agua, determinan que la vía principal de preocupación toxicológica sea la inhalación (Capítulo 3: Chemical and Physical Information; Capítulo 2: Health Effects).
+Entre sus propiedades fisicoquímicas más relevantes se destaca su alta solubilidad en agua (421 g/L a 20 °C), lo que explica su rápida interacción con superficies húmedas del tracto respiratorio.
 
-Estas características explican por qué el sistema respiratorio es el principal órgano blanco en exposiciones ambientales y ocupacionales.
+El perfil toxicológico del ATSDR establece que la inhalación es la vía principal de exposición y que el NH₃ ejerce un efecto irritativo directo sobre tejidos biológicos debido a su capacidad de formar hidróxido de amonio en contacto con la humedad mucosa (ATSDR, *Toxicological Profile for Ammonia*, Cap. 2 y 3).
+
+Estas propiedades explican por qué el sistema respiratorio constituye el principal órgano blanco en exposiciones ambientales y ocupacionales.
+
+---
 
 ### 6.1.2 Fuentes ambientales y relevancia regional
 
-El amoníaco atmosférico proviene principalmente de actividades antropogénicas asociadas al sector agropecuario. Entre las principales fuentes se encuentran:
+El amoníaco atmosférico proviene principalmente de actividades agropecuarias, incluyendo:
 
-Excreciones animales en sistemas de producción ganadera.
-Uso y volatilización de fertilizantes nitrogenados.
-Descomposición de materia orgánica.
-Procesos industriales específicos.
+- Excreciones animales.
+- Volatilización de fertilizantes nitrogenados.
+- Descomposición de materia orgánica.
+- Procesos industriales específicos.
 
-Diversos inventarios ambientales indican que una proporción significativa de las emisiones globales de NH₃ se asocia a actividades agrícolas. En el contexto de Sabana Centro, donde existen actividades agropecuarias relevantes, la selección del NH₃ como gas objetivo es coherente con las características productivas regionales.
+El documento de la OMS señala que el ciclo ambiental del nitrógeno depende en gran medida del amoníaco y el ion amonio, destacando su papel en procesos de nitrificación y transformación ambiental.
 
-Adicionalmente, el NH₃ participa en reacciones atmosféricas con óxidos de nitrógeno y dióxido de azufre, formando nitrato y sulfato de amonio, componentes importantes del material particulado fino secundario (PM2.5). Esto implica que el amoníaco no solo tiene efectos irritantes directos, sino que también contribuye indirectamente a la formación de partículas finas asociadas con enfermedad cardiovascular y respiratoria.
+Adicionalmente, el NH₃ participa en reacciones atmosféricas que contribuyen a la formación de partículas secundarias finas (nitrato y sulfato de amonio), lo que conecta su presencia con la problemática del material particulado fino (PM2.5).
+
+En el contexto de Sabana Centro, con presencia de actividades agropecuarias, la selección del NH₃ como contaminante objetivo se justifica por su coherencia con posibles fuentes regionales de emisión.
+
+---
 
 ### 6.1.3 Evidencia toxicológica y efectos en salud
 
-La información toxicológica más robusta proviene del Toxicological Profile for Ammonia (ATSDR), particularmente del Capítulo 2: Health Effects, sección 2.1 Inhalation Exposure.
+El ATSDR establece que:
 
-El documento establece que la inhalación es la vía de exposición más relevante y describe efectos diferenciados según concentración y duración.
+> “Ammonia has a toxic effect on healthy humans only if the intake becomes higher than the capacity to detoxify.”
 
-Mecanismo de daño
+El perfil toxicológico describe efectos dependientes de concentración y duración de exposición.
 
-Según el Capítulo 2.3 Mechanisms of Action del ATSDR, el NH₃ ejerce su toxicidad principalmente por:
+El mecanismo principal de daño se asocia a:
 
-Alta solubilidad en agua y rápida disolución en las superficies húmedas del tracto respiratorio.
-Formación de hidróxido de amonio, que produce efecto cáustico local.
-Daño epitelial e inflamación de mucosas respiratorias.
+- Alta solubilidad en agua.
+- Formación de hidróxido de amonio.
+- Irritación química directa del epitelio respiratorio.
 
-El daño es predominantemente irritativo y local, aunque exposiciones intensas pueden desencadenar alteraciones respiratorias severas.
+El documento también indica que exposiciones elevadas pueden generar alteraciones respiratorias severas y que concentraciones superiores a niveles ocupacionales recomendados pueden considerarse peligrosas para la vida o la salud (IDLH).
 
-Efectos por concentración
-
-El Capítulo 2.1 del ATSDR describe rangos aproximados de efectos en humanos:
-
-Concentraciones bajas, en el rango aproximado de 5 a 25 ppm, pueden producir irritación leve de ojos y vías respiratorias superiores.
-
-Alrededor de 50 ppm se observan síntomas más evidentes, como tos, sensación de ardor y molestias respiratorias.
-
-Exposiciones en el rango de 100 ppm pueden generar broncoespasmo, inflamación significativa y dificultad respiratoria.
-
-Concentraciones superiores a 300 ppm se consideran inmediatamente peligrosas para la vida o la salud (IDLH), debido al riesgo de daño pulmonar severo.
-
-Exposiciones extremadamente elevadas pueden producir edema pulmonar y compromiso respiratorio grave.
-
-El ATSDR también distingue entre exposición aguda y crónica. Las exposiciones agudas producen irritación inmediata que puede ser reversible si cesa la exposición. Sin embargo, exposiciones repetidas o prolongadas pueden inducir inflamación persistente y alteraciones funcionales del sistema respiratorio.
-
-Esta diferenciación respalda la necesidad de monitoreo continuo y registro temporal de concentraciones ambientales.
+---
 
 ### 6.1.4 Clasificación por niveles de riesgo
 
-La clasificación adoptada en este proyecto toma como referencia valores regulatorios y técnicos de organismos internacionales como OSHA y NIOSH, complementados con la información toxicológica del ATSDR (Capítulo 8: Regulations and Advisories).
+La clasificación adoptada toma como referencia valores regulatorios internacionales:
 
-Entre los valores de referencia más relevantes se encuentran:
+- OSHA Permissible Exposure Limit (PEL): 50 ppm (promedio ponderado 8 horas).
+- NIOSH Recommended Exposure Limit (REL): 25 ppm.
+- NIOSH Immediately Dangerous to Life or Health (IDLH): 300 ppm.
 
-OSHA Permissible Exposure Limit (PEL): 50 ppm como promedio ponderado en 8 horas.
+Con base en estos valores y en la evidencia toxicológica, se establecen los siguientes niveles operativos:
 
-NIOSH Recommended Exposure Limit (REL): 25 ppm como promedio ponderado en 8 horas.
+- **Aceptable:** < 25 ppm  
+- **Precaución:** 25–50 ppm  
+- **Alto:** 50–300 ppm  
+- **Crítico:** ≥ 300 ppm  
 
-NIOSH Immediately Dangerous to Life or Health (IDLH): 300 ppm.
+Esta clasificación traduce concentraciones técnicas en estados comprensibles para el usuario y permite activar alertas preventivas.
 
-Con base en esta información y considerando que el prototipo está orientado a monitoreo ambiental y no a certificación ocupacional, se establece la siguiente clasificación operativa:
-
-Nivel Aceptable: Concentraciones por debajo de 25 ppm.
-Nivel de Precaución: Entre 25 y 50 ppm.
-Nivel Alto: Entre 50 y 300 ppm.
-Nivel Crítico: Igual o superior a 300 ppm.
-
-Esta clasificación permite traducir datos crudos del sensor en estados comprensibles para el usuario y activar alertas locales cuando el riesgo potencial se incrementa.
-
-### 6.1.5 Implicaciones para el diseño del sistema de alerta
-
-La evidencia toxicológica indica que los efectos del NH₃ pueden manifestarse rápidamente tras la exposición. Por lo tanto, el sistema implementa:
-
-Lectura continua mediante el MQ-135.
-Filtrado por promedio móvil para reducir ruido.
-Clasificación automática por rangos.
-Activación inmediata de alerta sonora y visual ante niveles Alto o Crítico.
-
-El diseño privilegia la detección temprana de incrementos significativos, considerando que el riesgo no depende únicamente de exposiciones extremas, sino también de concentraciones intermedias sostenidas.
+---
 
 ## 6.2 PM10 / PM2.5 / PM1 — Marco teórico y clasificación
 
-### 6.2.1 Caracterización física y comportamiento biológico del material particulado
+### 6.2.1 Caracterización física y comportamiento biológico
 
-El material particulado (PM) corresponde a una mezcla heterogénea de partículas sólidas y líquidas suspendidas en el aire, cuya peligrosidad depende principalmente de su diámetro aerodinámico. Desde el punto de vista regulatorio y epidemiológico se distinguen tres fracciones relevantes:
+El material particulado (PM) corresponde a una mezcla heterogénea de partículas sólidas y líquidas suspendidas en el aire. Su impacto sanitario depende principalmente del diámetro aerodinámico:
 
-- **PM10:** partículas ≤ 10 µm.
-- **PM2.5:** partículas ≤ 2.5 µm.
-- **PM1:** partículas ≤ 1 µm (incluye fracción ultrafina).
+- **PM10:** ≤ 10 µm  
+- **PM2.5:** ≤ 2.5 µm  
+- **PM1:** ≤ 1 µm  
 
-La importancia sanitaria de estas fracciones se relaciona directamente con su capacidad de penetración en el sistema respiratorio. Las partículas PM10 tienden a depositarse en vías respiratorias superiores y bronquios principales, generando inflamación local. Las PM2.5 alcanzan la región alveolar profunda, donde pueden interactuar con la barrera alveolo-capilar. Las partículas submicrométricas (PM1) presentan mayor capacidad de interacción celular y potencial inducción de estrés oxidativo.
+Las partículas finas presentan mayor capacidad de penetración en el sistema respiratorio. Las PM2.5 alcanzan la región alveolar profunda, mientras que las fracciones submicrométricas tienen mayor probabilidad de interacción celular.
 
-Como señalan Pope et al. (2002), la exposición a partículas finas constituye un “important environmental risk factor for cardiopulmonary and lung cancer mortality”, destacando que el tamaño fino de estas partículas es determinante en su impacto sistémico.
+Pope et al. (2002), en un estudio de cohorte de aproximadamente 500 000 adultos, concluyen que la exposición a partículas finas constituye:
 
-La composición química del PM incluye metales de transición, compuestos orgánicos y otros componentes capaces de inducir especies reactivas de oxígeno. Esta combinación de tamaño reducido y reactividad química explica su capacidad para generar inflamación sistémica y alteraciones cardiovasculares.
+> “an important environmental risk factor for cardiopulmonary and lung cancer mortality.”
 
+El estudio evidenció que un incremento de 10 µg/m³ en PM2.5 se asoció con aumentos estadísticamente significativos en mortalidad total, cardiopulmonar y por cáncer de pulmón.
+
+---
+
+### 6.2.2 Evidencia epidemiológica y cardiovascular
+
+La American Heart Association, en su declaración científica (Brook et al., 2010), concluye que:
+
+> “The evidence is consistent with a causal relationship between PM2.5 exposure and cardiovascular morbidity and mortality.”
+
+El documento señala que tanto exposiciones de corto plazo como de largo plazo pueden desencadenar eventos cardiovasculares agudos y aumentar la mortalidad.
+
+Asimismo, Brook et al. afirman:
+
+> “Exposure to PM2.5 over a few hours to weeks can trigger cardiovascular disease–related mortality and nonfatal events.”
+
+Estos hallazgos muestran que el impacto del PM no se limita a síntomas respiratorios leves, sino que se asocia con desenlaces clínicos graves.
+
+---
+
+### 6.2.3 Mecanismos fisiopatológicos
+
+Según Brook et al. (2010), la exposición a PM2.5 activa múltiples mecanismos biológicos, incluyendo:
+
+- Estrés oxidativo pulmonar.
+- Inflamación sistémica.
+- Disfunción endotelial.
+- Activación plaquetaria.
+
+Estos mecanismos contribuyen tanto a la progresión crónica de aterosclerosis como al desencadenamiento de eventos cardiovasculares agudos.
+
+---
+
+### 6.2.4 Implicaciones para sistemas de monitoreo
+
+La evidencia epidemiológica y mecanística respalda la necesidad de:
+
+- Monitoreo en tiempo real.
+- Detección de picos agudos.
+- Clasificación basada en umbrales internacionales.
+
+Aunque el prototipo actual prioriza NH₃, el marco teórico fundamenta la integración futura de sensores específicos de PM para ampliar la evaluación integral de calidad del aire.
 ---
 
 ### 6.2.2 Evidencia epidemiológica del impacto del PM en mortalidad
