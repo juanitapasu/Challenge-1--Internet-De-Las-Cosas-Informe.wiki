@@ -636,7 +636,7 @@ El material particulado (PM) corresponde a una mezcla heterogénea de partícula
 
 La importancia sanitaria de estas fracciones se relaciona directamente con su capacidad de penetración en el sistema respiratorio. Las partículas PM10 tienden a depositarse en vías respiratorias superiores y bronquios principales, generando inflamación local. Las PM2.5 alcanzan la región alveolar profunda, donde pueden interactuar con la barrera alveolo-capilar. Las partículas submicrométricas (PM1) presentan mayor capacidad de interacción celular y potencial inducción de estrés oxidativo.
 
-Como señalan Pope et al. (2002), la exposición a partículas finas constituye un “important environmental risk factor for cardiopulmonary and lung cancer mortality” :contentReference[oaicite:2]{index=2}, destacando que el tamaño fino de estas partículas es determinante en su impacto sistémico.
+Como señalan Pope et al. (2002), la exposición a partículas finas constituye un “important environmental risk factor for cardiopulmonary and lung cancer mortality”, destacando que el tamaño fino de estas partículas es determinante en su impacto sistémico.
 
 La composición química del PM incluye metales de transición, compuestos orgánicos y otros componentes capaces de inducir especies reactivas de oxígeno. Esta combinación de tamaño reducido y reactividad química explica su capacidad para generar inflamación sistémica y alteraciones cardiovasculares.
 
@@ -648,17 +648,17 @@ La evidencia epidemiológica que vincula exposición a PM2.5 con mortalidad ha s
 
 En el estudio Cancer Prevention Study II, que incluyó aproximadamente 500 000 adultos seguidos por más de 16 años, Pope et al. (2002) reportaron que:
 
-> “Each 10-µg/m³ elevation in fine particulate air pollution was associated with approximately a 4%, 6%, and 8% increased risk of all-cause, cardiopulmonary, and lung cancer mortality, respectively.” :contentReference[oaicite:3]{index=3}
+> “Each 10-µg/m³ elevation in fine particulate air pollution was associated with approximately a 4%, 6%, and 8% increased risk of all-cause, cardiopulmonary, and lung cancer mortality, respectively.”
 
 Estos hallazgos muestran una relación dosis–respuesta consistente entre incremento de PM2.5 y aumento en mortalidad total y específica.
 
 En el ámbito de exposiciones de corto plazo, Atkinson et al. (2014) realizaron una revisión sistemática y metaanálisis de 110 estudios de series temporales, concluyendo que:
 
-> “a 10 µg/m³ increment in PM2.5 was associated with a 1.04% increase in the risk of death” :contentReference[oaicite:4]{index=4}
+> “a 10 µg/m³ increment in PM2.5 was associated with a 1.04% increase in the risk of death”
 
 Además, los autores señalan que:
 
-> “The consistency of the evidence for adverse health effects of short-term exposure to PM2.5 across a range of important health outcomes supports policy measures to control PM2.5 concentrations.” :contentReference[oaicite:5]{index=5}
+> “The consistency of the evidence for adverse health effects of short-term exposure to PM2.5 across a range of important health outcomes supports policy measures to control PM2.5 concentrations.”
 
 En conjunto, la evidencia indica que tanto la exposición aguda como la exposición crónica a partículas finas se asocian con incrementos medibles y estadísticamente significativos en mortalidad.
 
@@ -675,7 +675,7 @@ Los mecanismos biológicos propuestos para explicar estas asociaciones incluyen:
 
 Pope et al. (2002) concluyen que la exposición prolongada a partículas finas provenientes de combustión es:
 
-> “an important environmental risk factor for cardiopulmonary and lung cancer mortality.” :contentReference[oaicite:6]{index=6}
+> “an important environmental risk factor for cardiopulmonary and lung cancer mortality.”
 
 Esta afirmación refuerza la plausibilidad biológica de que el PM no solo desencadene eventos agudos, sino que acelere procesos crónicos como la aterosclerosis.
 
