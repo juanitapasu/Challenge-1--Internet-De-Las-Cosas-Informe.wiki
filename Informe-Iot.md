@@ -25,22 +25,45 @@ La solución clasifica el riesgo según umbrales de referencia (OMS/OSHA) y gene
 
 # 2. Introducción
 
-## 2.1 Contexto del problema
-La calidad del aire se ve afectada por fuentes antropogénicas (industria, transporte, combustión, construcción, agricultura) y naturales (incendios forestales, tormentas de polvo). Las partículas finas (PM2.5) y gases irritantes pueden ingresar al sistema respiratorio y generar efectos adversos, especialmente en población vulnerable.
+## 2.1 Contexto del Problema
 
-## 2.2 Planteamiento del problema
-¿Cómo diseñar un sistema IoT autónomo y de bajo costo capaz de medir variables ambientales relevantes, clasificar niveles de riesgo y emitir alertas tempranas **in situ** sin depender de redes externas?
+La calidad del aire constituye un factor determinante en la salud pública y en la sostenibilidad ambiental de los territorios. La exposición continua a contaminantes atmosféricos, incluso en concentraciones moderadas, puede generar efectos acumulativos en el sistema respiratorio y cardiovascular, además de impactos indirectos en productividad y bienestar comunitario.
 
-## 2.3 Objetivos
-### Objetivo general
-Diseñar e implementar un prototipo IoT de bajo costo para monitoreo de calidad del aire en Sabana Centro con clasificación de riesgo y alertas in situ.
+En la región Sabana Centro (Cundinamarca) convergen múltiples fuentes potenciales de emisión atmosférica. Entre las más relevantes se encuentran:
 
-### Objetivos específicos
-- Integrar sensores MQ-135 y BME280 con ESP32.
-- Implementar visualización local (LCD).
-- Definir umbrales de clasificación para NH₃ y marco de referencia para PM.
-- Validar el funcionamiento mediante pruebas controladas y repetibles.
-- Documentar el diseño y validación en formato Wiki.
+- Actividades agropecuarias intensivas.
+- Uso y manejo de fertilizantes nitrogenados.
+- Sistemas de producción ganadera.
+- Procesos industriales locales.
+- Combustión vehicular y transporte intermunicipal.
+- Actividades de construcción y movimiento de suelo.
+
+Estas fuentes pueden contribuir tanto a la emisión de gases irritantes —como el amoníaco (NH₃)— como a la generación directa o secundaria de material particulado (PM). En particular, el NH₃ puede reaccionar en la atmósfera con otros compuestos formando partículas finas secundarias, lo que incrementa la complejidad del fenómeno ambiental.
+
+Un aspecto crítico del problema es que el monitoreo ambiental oficial suele concentrarse en estaciones urbanas específicas, lo que puede no reflejar adecuadamente las condiciones de microambientes rurales, zonas periurbanas o entornos productivos concretos. Esto genera una brecha entre la información institucional disponible y la realidad ambiental localizada que experimentan comunidades específicas.
+
+Desde una perspectiva ingenieril, el problema no radica únicamente en la presencia potencial de contaminantes, sino en la ausencia de sistemas de monitoreo accesibles, continuos y autónomos que permitan:
+
+- Detectar incrementos anómalos en tiempo real.
+- Generar alertas tempranas ante condiciones de riesgo.
+- Caracterizar tendencias ambientales locales.
+- Facilitar toma de decisiones preventivas.
+
+Adicionalmente, en contextos donde no se dispone de conectividad permanente o infraestructura IoT avanzada, es necesario que el sistema opere de forma completamente autónoma, sin depender de servicios en la nube ni redes externas de comunicación.
+
+En consecuencia, el problema técnico puede formularse de la siguiente manera:
+
+> ¿Cómo diseñar un sistema embebido, autónomo y de bajo costo que permita medir variables ambientales relevantes, procesarlas localmente, clasificarlas según niveles de riesgo y generar alertas inmediatas in situ, en ausencia de infraestructura de monitoreo continuo y conectividad externa?
+
+Esta formulación integra:
+
+- Restricciones técnicas (procesamiento local en microcontrolador).
+- Restricciones económicas (componentes de bajo costo).
+- Restricciones de conectividad (operación sin red).
+- Necesidad de interpretación automática (clasificación multivariable).
+- Pertinencia regional (actividad agropecuaria e industrial en Sabana Centro).
+
+Bajo este contexto, el desarrollo de un prototipo IoT autónomo basado en ESP32 responde a una necesidad real de monitoreo preventivo local, priorizando accesibilidad, replicabilidad y escalabilidad dentro de un entorno académico y experimental.
 
 ---
 
