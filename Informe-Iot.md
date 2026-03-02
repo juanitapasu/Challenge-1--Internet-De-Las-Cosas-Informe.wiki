@@ -714,6 +714,7 @@ La evidencia epidemiológica y mecanística descrita sustenta la necesidad de si
 Aunque en la fase actual del proyecto no se implementa medición directa de PM2.5, PM10 o PM1, el marco teórico presentado fundamenta técnicamente la relevancia de integrar sensores de partículas en futuras versiones del sistema.
 
 El respaldo epidemiológico y mecanístico demuestra que el monitoreo de material particulado no es un elemento accesorio, sino un componente clave para evaluar riesgos ambientales con impacto en salud pública.
+
 ---
 
 # 7. Modelado UML
