@@ -160,7 +160,7 @@ El proyecto no incluye:
 
 El siguiente diagrama representa la arquitectura general del sistema IoT desarrollado, incluyendo módulos de alimentación, adquisición de datos, procesamiento y generación de alertas locales.
 
-![Diagrama de bloques](https://github.com/juanitapasu/Challenge-1--Internet-De-Las-Cosas-Informe/blob/main/Diagrama%20de%20bloques.png?raw=true)
+![Diagrama de bloques](https://github.com/juanitapasu/Challenge-1--Internet-De-Las-Cosas-Informe/blob/main/Imagenes/Diagrama%20de%20bloques.png?raw=true)
 
 El sistema se compone de cuatro subsistemas principales:
 - Módulo de alimentación: fuente de 5V y regulación a 3.3V.
@@ -735,7 +735,7 @@ Actores identificados:
 - **Usuario:** Persona que consulta las mediciones ambientales y recibe alertas.
 - **Técnico:** Responsable de configuración, ajustes de umbrales y validación experimental.
 
-![Diagrama de Casos de Uso](https://github.com/juanitapasu/Challenge-1--Internet-De-Las-Cosas-Informe/blob/main/diagrama%20de%20casos%20de%20uso.jpeg?raw=true)
+![Diagrama de Casos de Uso](https://github.com/juanitapasu/Challenge-1--Internet-De-Las-Cosas-Informe/blob/main/Imagenes/diagrama%20de%20casos%20de%20uso.jpeg?raw=true)
 
 ### Descripción
 
@@ -759,7 +759,7 @@ Este modelo muestra:
 - Módulos internos: adquisición, preprocesamiento, clasificación y gestión de actuadores.
 - Actuadores: LCD y buzzer.
 
-![Diagrama de Componentes](https://github.com/juanitapasu/Challenge-1--Internet-De-Las-Cosas-Informe/blob/main/monitoreo_calidad_aire.png?raw=true)
+![Diagrama de Componentes](https://github.com/juanitapasu/Challenge-1--Internet-De-Las-Cosas-Informe/blob/main/Imagenes/monitoreo_calidad_aire.png?raw=true)
 
 ### Descripción
 
@@ -780,7 +780,7 @@ El diagrama de secuencia describe el comportamiento dinámico del sistema ante u
 
 Escenario representado: detección de incremento significativo de NH₃.
 
-![Diagrama de Secuencia](https://github.com/juanitapasu/Challenge-1--Internet-De-Las-Cosas-Informe/blob/main/diagrama_secuencia.png?raw=true)
+![Diagrama de Secuencia](https://github.com/juanitapasu/Challenge-1--Internet-De-Las-Cosas-Informe/blob/main/Imagenes/diagrama_secuencia.png?raw=true)
 
 ### Descripción del flujo
 
@@ -804,7 +804,7 @@ Este esquema complementa los diagramas UML anteriores, ya que traduce la arquite
 
 ---
 
-![Diagrama Eléctrico del Sistema](https://github.com/juanitapasu/Challenge-1--Internet-De-Las-Cosas-Informe/blob/main/plano_electrico.jpeg?raw=true)
+![Diagrama Eléctrico del Sistema](https://github.com/juanitapasu/Challenge-1--Internet-De-Las-Cosas-Informe/blob/main/Imagenes/plano_electrico.jpeg?raw=true)
 
 ---
 
